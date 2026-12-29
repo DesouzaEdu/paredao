@@ -160,6 +160,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    flex: 1 0 auto;
     width: 100%;
     padding: 0;
     border: 0;
@@ -201,6 +202,7 @@
 
   .nome {
     display: block;
+    flex: 1 0 auto;
     padding: 1rem 0.75rem 0;
     font-family: var(--display);
     font-weight: 700;
@@ -228,7 +230,9 @@
     color: var(--suave);
     font-size: 0.9375rem;
     text-underline-offset: 0.2em;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .arroba:hover { color: var(--magenta); }
@@ -475,7 +479,7 @@
 
     .nome { padding: 0.75rem 0.375rem 0; }
     .votar { margin: 0.625rem 0.5rem 0; padding: 0.5625rem 0.25rem; font-size: 0.9375rem; }
-    .arroba { padding: 0.5rem 0.375rem 0.75rem; font-size: 0.8125rem; }
+    .arroba { padding: 0.5rem 0.25rem 0.75rem; font-size: 0.75rem; }
 
     .parcial { padding: 1.25rem 1rem 0.5rem; }
     .linhas li { grid-template-columns: 2.75rem 1fr auto; column-gap: 0.75rem; }
