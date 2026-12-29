@@ -107,6 +107,54 @@
     padding: 2.5rem 1.25rem 2rem;
   }
 
+  /* Contagem regressiva */
+  .contagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.625rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contagem-rotulo {
+    color: var(--suave);
+    font-weight: 600;
+  }
+
+  .contagem-tempo {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .casa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 3.75rem;
+    padding: 0.5rem 0.5rem 0.4375rem;
+    border-radius: 0.875rem;
+    background: var(--tinta);
+    color: #fff;
+    line-height: 1;
+  }
+
+  .casa b {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .casa small {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+
+  .aberta.fechada::before { animation: none; opacity: 0.5; }
+
   /* Pergunta */
   .pergunta { text-align: center; }
 
@@ -462,7 +510,11 @@
   }
 
   @media (max-width: 36rem) {
-    main { padding: 1.75rem 0.875rem 1.5rem; }
+    main { padding: 1.5rem 0.875rem 1.5rem; }
+
+    .contagem { margin-bottom: 1.5rem; }
+    .contagem-rotulo { flex-basis: 100%; text-align: center; }
+    .casa { min-width: 3.5rem; }
 
     .emparedados { gap: 0.625rem; margin-top: 1.5rem; }
     .cartao { border-radius: 1rem; }
@@ -492,11 +544,21 @@
 <header class="topo">
   <div class="topo-dentro">
     <span class="selo">Paredão</span>
-    <span class="aberta">Votação aberta</span>
+    <span class="aberta" id="situacao">Votação aberta</span>
   </div>
 </header>
 
 <main>
+  <div class="contagem" id="contagem" role="timer">
+    <span class="contagem-rotulo">A votação encerra em</span>
+    <span class="contagem-tempo">
+      <span class="casa"><b id="t-dias">0</b><small id="r-dias">dias</small></span>
+      <span class="casa"><b id="t-horas">00</b><small id="r-horas">horas</small></span>
+      <span class="casa"><b id="t-min">00</b><small>min</small></span>
+      <span class="casa"><b id="t-seg">00</b><small>seg</small></span>
+    </span>
+  </div>
+
   <!-- Tela 1: escolher -->
   <section id="tela-voto">
     <div class="pergunta">
@@ -517,7 +579,7 @@
 
     <div class="parcial">
       <div class="parcial-topo">
-        <h3>Parcial ao vivo</h3>
+        <h3 id="titulo-parcial">Parcial ao vivo</h3>
         <span class="total" id="total"></span>
       </div>
       <ol class="linhas" id="linhas"></ol>
@@ -557,6 +619,8 @@
   var API = "https://abacus.jasoncameron.dev";
   var URNA = "paredao-339103b90270";
   var INTERVALO_MS = 6000;
+  // fim da semana: domingo, 3 de janeiro de 2027, 23h59 no horário de Brasília
+  var FIM = Date.parse("2027-01-03T23:59:59-03:00");
 
   var $ = function (id) { return document.getElementById(id); };
   var telaVoto = $("tela-voto");
@@ -570,6 +634,7 @@
   var votos = {};
   var relogio = null;
   var enviando = false;
+  var encerrada = false;
   var atual = null;   // emparedado escolhido
   var alvo = null;    // figura que confirma o voto
 
@@ -655,6 +720,7 @@
   }
 
   function abrirJanela(e) {
+    if (encerrada) return;
     atual = e;
     preencherFoto($("janela-foto"), e);
     $("janela-titulo").textContent = "Eliminar " + e.nome + "?";
@@ -670,7 +736,7 @@
   }
 
   function tocarFigura(f) {
-    if (enviando || !atual) return;
+    if (enviando || !atual || encerrada) return;
     if (f !== alvo) {
       sortearFiguras();
       recado.textContent = "Não era essa. Tente de novo.";
@@ -754,8 +820,8 @@
       var quem = li.querySelector(".quem");
       var selo = quem.querySelector(".lider");
       var lidera = soma > 0 && lideres.length === 1 && lideres[0].id === e.id;
-      if (lidera && !selo) quem.appendChild(el("span", { class: "lider", text: "Mais votado" }));
-      if (!lidera && selo) selo.remove();
+      if (selo) selo.remove();
+      if (lidera) quem.appendChild(el("span", { class: "lider", text: encerrada ? "Eliminado" : "Mais votado" }));
     });
   }
 
@@ -776,6 +842,7 @@
   }
 
   function mostrarParcial(e) {
+    if (encerrada) return;
     preencherFoto($("foto-confirmado"), e);
     $("texto-confirmado").textContent = "Seu voto para eliminar " + e.nome + " foi contado.";
     telaVoto.hidden = true;
@@ -791,6 +858,7 @@
   }
 
   $("de-novo").addEventListener("click", function () {
+    if (encerrada) return;
     clearInterval(relogio);
     telaParcial.hidden = true;
     telaVoto.hidden = false;
@@ -801,6 +869,51 @@
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && !telaParcial.hidden) buscar();
   });
+
+  // ---------- Contagem regressiva ----------
+  var tiquetaque = null;
+
+  function doisDigitos(n) { return (n < 10 ? "0" : "") + n; }
+
+  function encerrar() {
+    if (encerrada) return;
+    encerrada = true;
+    clearInterval(tiquetaque);
+    clearInterval(relogio);
+    if (janela.open) fecharJanela();
+
+    $("contagem").hidden = true;
+    $("situacao").textContent = "Votação encerrada";
+    $("situacao").classList.add("fechada");
+
+    $("foto-confirmado").hidden = true;
+    $("de-novo").hidden = true;
+    $("titulo-confirmado").textContent = "Votação encerrada";
+    $("texto-confirmado").textContent = "O paredão fechou. Este é o resultado final.";
+    $("titulo-parcial").textContent = "Resultado final";
+
+    telaVoto.hidden = true;
+    telaParcial.hidden = false;
+    desenhar();
+    buscar();
+  }
+
+  function tique() {
+    var falta = FIM - Date.now();
+    if (falta <= 0) { encerrar(); return; }
+    var s = Math.floor(falta / 1000);
+    var dias = Math.floor(s / 86400);
+    var horas = Math.floor((s % 86400) / 3600);
+    $("t-dias").textContent = dias;
+    $("r-dias").textContent = dias === 1 ? "dia" : "dias";
+    $("t-horas").textContent = doisDigitos(horas);
+    $("r-horas").textContent = horas === 1 ? "hora" : "horas";
+    $("t-min").textContent = doisDigitos(Math.floor((s % 3600) / 60));
+    $("t-seg").textContent = doisDigitos(s % 60);
+  }
+
+  tique();
+  if (!encerrada) tiquetaque = setInterval(tique, 1000);
 })();
 </script>
 </body>
