@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paredão: quem deve sair?</title>
+<meta name="description" content="Paredão formado. Vote em quem deve sair e acompanhe a parcial ao vivo.">
+<meta property="og:title" content="Paredão: quem deve sair?">
+<meta property="og:description" content="Mary, Paulo Davi ou Diogo. Vote quantas vezes quiser.">
+<meta name="theme-color" content="#1b1147">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1147'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffd23f' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff3d6e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noite: #1b1147;
+    --palco: #2a1b6b;
+    --borda: #4a37a6;
+    --papel: #f6f2ff;
+    --nevoa: #b9aee8;
+    --ao-vivo: #ff3d6e;
+    --amarelo: #ffd23f;
+    --rosa: #ff6fa8;
+    --agua: #36e0c8;
+    --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+    --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(60rem 30rem at 50% -12rem, #3a249a 0%, transparent 70%),
+      var(--noite);
+    color: var(--papel);
+    font-family: var(--texto);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--papel);
+    outline-offset: 3px;
+  }
+
+  .pagina {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 3rem;
+  }
+
+  /* Faixa do topo */
+  .faixa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--nevoa);
+  }
+
+  .ao-vivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--papel);
+  }
+
+  .ao-vivo::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--ao-vivo);
+    animation: pulso 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulso {
+    50% { opacity: 0.25; }
+  }
+
+  /* Abertura */
+  .abertura {
+    text-align: center;
+    padding: 3rem 0 2.25rem;
+  }
+
+  .abertura h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(3.25rem, 13vw, 8.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .abertura p {
+    margin: 1.25rem auto 0;
+    max-width: 32rem;
+    color: var(--nevoa);
+    font-size: 1.125rem;
+  }
+
+  /* Emparedados */
+  .emparedados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .emparedados legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .totem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    background: var(--palco);
+    border: 2px solid var(--borda);
+    border-radius: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .totem input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .totem:hover { border-color: var(--cor); }
+
+  .totem:has(input:focus-visible) {
+    outline: 3px solid var(--papel);
+    outline-offset: 3px;
+  }
+
+  .totem:has(input:checked) {
+    border-color: var(--cor);
+    background: color-mix(in srgb, var(--cor) 16%, var(--palco));
+    transform: translateY(-0.375rem);
+  }
+
+  .rosto {
+    display: grid;
+    place-items: center;
+    width: clamp(5.5rem, 15vw, 9rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--cor);
+    color: var(--noite);
+    font-family: var(--display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    line-height: 1;
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--cor) 22%, transparent);
+  }
+
+  .nome {
+    margin-top: 1.5rem;
+    font-family: var(--display);
+    font-stretch: 85%;
+    font-weight: 700;
+    font-size: clamp(1.375rem, 3.2vw, 2rem);
+    line-height: 1.05;
+  }
+
+  .arroba {
+    position: relative;
+    z-index: 1;
+    margin-top: 0.375rem;
+    color: var(--nevoa);
+    font-size: 0.9375rem;
+    text-decoration-color: color-mix(in srgb, var(--nevoa) 45%, transparent);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .arroba:hover { color: var(--papel); }
+
+  .marca {
+    margin-top: 1.25rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 99px;
+    border: 2px solid var(--borda);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--nevoa);
+  }
+
+  .totem:has(input:checked) .marca {
+    background: var(--cor);
+    border-color: var(--cor);
+    color: var(--noite);
+  }
+
+  .marca .sim { display: none; }
+  .totem:has(input:checked) .marca .sim { display: inline; }
+  .totem:has(input:checked) .marca .nao { display: none; }
+
+  /* Ação */
+  .acao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .botao {
+    appearance: none;
+    border: 0;
+    border-radius: 99px;
+    padding: 1.0625rem 2.25rem;
+    background: var(--ao-vivo);
+    color: #fff;
+    font-family: var(--display);
+    font-stretch: 85%;
+    font-weight: 700;
+    font-size: 1.3125rem;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+
+  .botao:hover:not(:disabled) { filter: brightness(1.1); }
+  .botao:active:not(:disabled) { transform: scale(0.97); }
+
+  .botao:disabled {
+    background: var(--palco);
+    color: var(--nevoa);
+    cursor: not-allowed;
+  }
+
+  .botao.claro {
+    background: var(--papel);
+    color: var(--noite);
+  }
+
+  .aviso {
+    min-height: 1.5em;
+    margin: 0;
+    color: var(--amarelo);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Confirmação e parcial */
+  .confirmado {
+    text-align: center;
+    padding: 1rem 0 0.5rem;
+  }
+
+  .confirmado h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+  }
+
+  .confirmado p {
+    margin: 0.875rem 0 0;
+    color: var(--nevoa);
+    font-size: 1.125rem;
+  }
+
+  .parcial {
+    margin-top: 2.25rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: var(--palco);
+    border: 2px solid var(--borda);
+    border-radius: 1.5rem;
+  }
+
+  .parcial-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .parcial h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-stretch: 85%;
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  .total {
+    color: var(--nevoa);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .placar {
+    display: flex;
+    height: 3.25rem;
+    margin-top: 1.25rem;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: var(--noite);
+    gap: 3px;
+  }
+
+  .placar span {
+    flex: 0 0 auto;
+    width: 33.333%;
+    min-width: 0;
+    background: var(--cor);
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .linhas {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+
+  .linhas li {
+    display: grid;
+    grid-template-columns: 1rem 1fr auto auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--borda);
+  }
+
+  .linhas li:first-child { border-top: 0; }
+
+  .pingo {
+    align-self: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--cor);
+  }
+
+  .linhas .quem {
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+
+  .linhas .lider {
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 99px;
+    background: var(--ao-vivo);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    vertical-align: 0.1em;
+  }
+
+  .linhas .votos {
+    color: var(--nevoa);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .linhas .pct {
+    min-width: 4.5ch;
+    text-align: right;
+    font-family: var(--display);
+    font-stretch: 85%;
+    font-weight: 700;
+    font-size: 1.625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rodape {
+    margin-top: 3rem;
+    text-align: center;
+    color: var(--nevoa);
+    font-size: 0.9375rem;
+  }
+
+  .rodape p { margin: 0 auto; max-width: 36rem; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 40rem) {
+    .abertura { padding: 2.25rem 0 1.75rem; }
+
+    .emparedados { grid-template-columns: 1fr; gap: 0.75rem; }
+
+    .totem {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "rosto nome marca" "rosto arroba marca";
+      column-gap: 1rem;
+      align-items: center;
+      text-align: left;
+      padding: 1rem;
+      border-radius: 1.25rem;
+    }
+
+    .totem:has(input:checked) { transform: none; }
+
+    .rosto {
+      grid-area: rosto;
+      width: 4.25rem;
+      font-size: 1.75rem;
+      box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--cor) 22%, transparent);
+    }
+
+    .nome { grid-area: nome; margin: 0; align-self: end; font-size: 1.375rem; }
+    .arroba { grid-area: arroba; margin: 0; align-self: start; justify-self: start; }
+    .marca { grid-area: marca; margin: 0; }
+
+    .botao { width: 100%; }
+
+    .parcial { padding: 1.25rem 1rem 1rem; }
+    .placar { height: 2.75rem; }
+    .linhas li { grid-template-columns: 1rem 1fr auto; }
+    .linhas .votos { grid-column: 2; grid-row: 2; margin-top: -0.5rem; }
+    .linhas .pct { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="faixa">
+    <span class="ao-vivo">Votação aberta</span>
+    <span>Paredão triplo</span>
+  </header>
+
+  <main>
+    <!-- Tela 1: votar -->
+    <section id="tela-voto">
+      <div class="abertura">
+        <h1>Quem deve sair?</h1>
+        <p>Escolha um dos três emparedados e confirme. Pode votar quantas vezes quiser.</p>
+      </div>
+
+      <form id="form-voto">
+        <fieldset class="emparedados" id="emparedados">
+          <legend>Emparedados</legend>
+        </fieldset>
+
+        <div class="acao">
+          <button class="botao" id="confirmar" type="submit" disabled>Escolha alguém para votar</button>
+          <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tela 2: voto confirmado + parcial -->
+    <section id="tela-parcial" hidden>
+      <div class="confirmado">
+        <h2 id="titulo-confirmado" tabindex="-1">Voto confirmado</h2>
+        <p id="texto-confirmado"></p>
+      </div>
+
+      <div class="parcial" aria-live="polite">
+        <div class="parcial-topo">
+          <h3>Parcial ao vivo</h3>
+          <span class="total" id="total"></span>
+        </div>
+        <div class="placar" id="placar" aria-hidden="true"></div>
+        <ol class="linhas" id="linhas"></ol>
+      </div>
+
+      <div class="acao">
+        <button class="botao claro" id="de-novo" type="button">Votar de novo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Brincadeira entre amigos. Não é uma votação oficial e não tem vínculo com nenhum programa de TV ou emissora.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EMPAREDADOS = [
+    { id: "voto-1", nome: "Mary Neta", curto: "Mary", iniciais: "MN", arroba: "mary_netaa", cor: "var(--amarelo)" },
+    { id: "voto-2", nome: "Paulo Davi", curto: "Paulo Davi", iniciais: "PD", arroba: "paulodavi.lopes", cor: "var(--rosa)" },
+    { id: "voto-3", nome: "Diogo Battista", curto: "Diogo", iniciais: "DB", arroba: "diogo_battista", cor: "var(--agua)" }
+  ];
+
+  var API = "https://abacus.jasoncameron.dev";
+  var URNA = "paredao-339103b90270";
+  var INTERVALO_MS = 6000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var telaVoto = $("tela-voto");
+  var telaParcial = $("tela-parcial");
+  var form = $("form-voto");
+  var lista = $("emparedados");
+  var confirmar = $("confirmar");
+  var aviso = $("aviso");
+  var placar = $("placar");
+  var linhas = $("linhas");
+  var total = $("total");
+
+  var votos = {};
+  var relogio = null;
+  var enviando = false;
+
+  function el(tag, attrs, filhos) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "cor") n.style.setProperty("--cor", attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (filhos || []).forEach(function (f) { n.appendChild(f); });
+    return n;
+  }
+
+  function porId(id) {
+    return EMPAREDADOS.filter(function (e) { return e.id === id; })[0];
+  }
+
+  // ---------- Tela de voto ----------
+  EMPAREDADOS.forEach(function (e) {
+    var marca = el("span", { class: "marca" }, [
+      el("span", { class: "nao", text: "Votar" }),
+      el("span", { class: "sim", text: "Escolhido" })
+    ]);
+    lista.appendChild(el("label", { class: "totem", cor: e.cor }, [
+      el("input", { type: "radio", name: "voto", value: e.id }),
+      el("span", { class: "rosto", "aria-hidden": "true", text: e.iniciais }),
+      el("span", { class: "nome", text: e.nome }),
+      el("a", {
+        class: "arroba",
+        href: "https://www.instagram.com/" + e.arroba + "/",
+        target: "_blank",
+        rel: "noopener",
+        text: "@" + e.arroba
+      }),
+      marca
+    ]));
+  });
+
+  function escolhido() {
+    var m = form.querySelector("input[name=voto]:checked");
+    return m ? porId(m.value) : null;
+  }
+
+  function atualizarBotao() {
+    var e = escolhido();
+    if (enviando) {
+      confirmar.disabled = true;
+      confirmar.textContent = "Registrando voto";
+    } else if (e) {
+      confirmar.disabled = false;
+      confirmar.textContent = "Confirmar voto em " + e.curto;
+    } else {
+      confirmar.disabled = true;
+      confirmar.textContent = "Escolha alguém para votar";
+    }
+  }
+
+  form.addEventListener("change", function () {
+    aviso.textContent = "";
+    atualizarBotao();
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var e = escolhido();
+    if (!e || enviando) return;
+    enviando = true;
+    aviso.textContent = "";
+    atualizarBotao();
+
+    fetch(API + "/hit/" + URNA + "/" + e.id, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        votos[e.id] = d.value;
+        try { localStorage.setItem("paredao-ultimo-voto", e.id); } catch (x) {}
+        mostrarParcial(e);
+      })
+      .catch(function () {
+        aviso.textContent = "O voto não foi registrado. Confira a internet e confirme de novo.";
+      })
+      .then(function () {
+        enviando = false;
+        atualizarBotao();
+      });
+  });
+
+  // ---------- Parcial ----------
+  EMPAREDADOS.forEach(function (e) {
+    placar.appendChild(el("span", { cor: e.cor, "data-id": e.id }));
+    linhas.appendChild(el("li", { cor: e.cor, "data-id": e.id }, [
+      el("span", { class: "pingo", "aria-hidden": "true" }),
+      el("span", { class: "quem" }, [document.createTextNode(e.nome)]),
+      el("span", { class: "votos" }),
+      el("span", { class: "pct" })
+    ]));
+  });
+
+  function plural(n) {
+    return n.toLocaleString("pt-BR") + (n === 1 ? " voto" : " votos");
+  }
+
+  function desenhar() {
+    var soma = EMPAREDADOS.reduce(function (s, e) { return s + (votos[e.id] || 0); }, 0);
+    var maior = Math.max.apply(null, EMPAREDADOS.map(function (e) { return votos[e.id] || 0; }));
+    var lideres = EMPAREDADOS.filter(function (e) { return (votos[e.id] || 0) === maior; });
+
+    total.textContent = soma ? plural(soma) + " no total" : "";
+
+    EMPAREDADOS.forEach(function (e) {
+      var n = votos[e.id] || 0;
+      var pct = soma ? (n / soma) * 100 : 0;
+      var seg = placar.querySelector('[data-id="' + e.id + '"]');
+      seg.style.width = (soma ? pct : 100 / EMPAREDADOS.length) + "%";
+      seg.style.opacity = soma ? "1" : "0.35";
+
+      var li = linhas.querySelector('[data-id="' + e.id + '"]');
+      li.querySelector(".votos").textContent = plural(n);
+      li.querySelector(".pct").textContent =
+        pct.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+
+      var quem = li.querySelector(".quem");
+      var selo = quem.querySelector(".lider");
+      var lidera = soma > 0 && lideres.length === 1 && lideres[0].id === e.id;
+      if (lidera && !selo) quem.appendChild(el("span", { class: "lider", text: "Saindo" }));
+      if (!lidera && selo) selo.remove();
+    });
+  }
+
+  function buscar() {
+    return Promise.all(EMPAREDADOS.map(function (e) {
+      return fetch(API + "/get/" + URNA + "/" + e.id, { cache: "no-store" })
+        .then(function (r) {
+          if (r.status === 404) return { value: 0 };
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          // nunca voltar atrás de um voto que acabou de ser contado aqui
+          votos[e.id] = Math.max(votos[e.id] || 0, d.value || 0);
+        })
+        .catch(function () {});
+    })).then(desenhar);
+  }
+
+  function mostrarParcial(e) {
+    $("texto-confirmado").textContent = "Você votou para " + e.nome + " sair.";
+    telaVoto.hidden = true;
+    telaParcial.hidden = false;
+    desenhar();
+    buscar();
+    clearInterval(relogio);
+    relogio = setInterval(function () {
+      if (!document.hidden) buscar();
+    }, INTERVALO_MS);
+    window.scrollTo({ top: 0 });
+    $("titulo-confirmado").focus({ preventScroll: true });
+  }
+
+  $("de-novo").addEventListener("click", function () {
+    clearInterval(relogio);
+    telaParcial.hidden = true;
+    telaVoto.hidden = false;
+    var m = form.querySelector("input[name=voto]:checked");
+    if (m) m.checked = false;
+    aviso.textContent = "";
+    atualizarBotao();
+    window.scrollTo({ top: 0 });
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !telaParcial.hidden) buscar();
+  });
+
+  atualizarBotao();
+})();
+</script>
+</body>
+</html>
