@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paredão: quem deve sair?</title>
-<meta name="description" content="Paredão formado. Vote em quem deve sair e acompanhe a parcial ao vivo.">
-<meta property="og:title" content="Paredão: quem deve sair?">
+<title>Paredão: quem você quer eliminar?</title>
+<meta name="description" content="Paredão formado. Vote em quem você quer eliminar e acompanhe a parcial ao vivo.">
+<meta property="og:title" content="Paredão: quem você quer eliminar?">
 <meta property="og:description" content="Mary, Paulo Davi ou Diogo. Vote quantas vezes quiser.">
-<meta name="theme-color" content="#1b1147">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1147'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffd23f' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff3d6e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ff2e7e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e7e'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 46V18h13a10 10 0 0 1 0 20h-6v8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --noite: #1b1147;
-    --palco: #2a1b6b;
-    --borda: #4a37a6;
-    --papel: #f6f2ff;
-    --nevoa: #b9aee8;
-    --ao-vivo: #ff3d6e;
-    --amarelo: #ffd23f;
-    --rosa: #ff6fa8;
-    --agua: #36e0c8;
-    --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+    --fundo: #f3f3f8;
+    --cartao: #ffffff;
+    --tinta: #1c1b2e;
+    --suave: #6b6a80;
+    --linha: #e3e2ee;
+    --magenta: #ff2e7e;
+    --laranja: #ff8a00;
+    --violeta: #6a2cff;
+    --degrade: linear-gradient(100deg, var(--magenta) 0%, var(--laranja) 100%);
+    --display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
     --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
@@ -35,267 +35,331 @@
     margin: 0;
     min-height: 100vh;
     min-height: 100dvh;
-    background:
-      radial-gradient(60rem 30rem at 50% -12rem, #3a249a 0%, transparent 70%),
-      var(--noite);
-    color: var(--papel);
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+    color: var(--tinta);
     font-family: var(--texto);
     font-size: 1.0625rem;
     line-height: 1.5;
   }
 
-  a { color: inherit; }
+  button { font: inherit; color: inherit; }
 
   :focus-visible {
-    outline: 3px solid var(--papel);
+    outline: 3px solid var(--violeta);
     outline-offset: 3px;
   }
 
-  .pagina {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 1.25rem 1.25rem 3rem;
+  [hidden] { display: none !important; }
+
+  /* Barra do topo */
+  .topo {
+    background: var(--degrade);
+    color: #fff;
   }
 
-  /* Faixa do topo */
-  .faixa {
+  .topo-dentro {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0.875rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--nevoa);
   }
 
-  .ao-vivo {
+  .selo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .aberta {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--papel);
+    padding: 0.3125rem 0.75rem;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+    font-size: 0.9375rem;
   }
 
-  .ao-vivo::before {
+  .aberta::before {
     content: "";
-    width: 0.625rem;
-    height: 0.625rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
-    background: var(--ao-vivo);
+    background: #fff;
     animation: pulso 1.6s ease-in-out infinite;
   }
 
-  @keyframes pulso {
-    50% { opacity: 0.25; }
+  @keyframes pulso { 50% { opacity: 0.3; } }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 2rem;
   }
 
-  /* Abertura */
-  .abertura {
-    text-align: center;
-    padding: 3rem 0 2.25rem;
-  }
+  /* Pergunta */
+  .pergunta { text-align: center; }
 
-  .abertura h1 {
+  .pergunta h1,
+  .confirmado h2 {
     margin: 0;
     font-family: var(--display);
-    font-stretch: 75%;
     font-weight: 800;
-    font-size: clamp(3.25rem, 13vw, 8.5rem);
-    line-height: 0.86;
+    font-size: clamp(2rem, 6.5vw, 3.5rem);
+    line-height: 1.05;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  .abertura p {
-    margin: 1.25rem auto 0;
-    max-width: 32rem;
-    color: var(--nevoa);
+  .pergunta p,
+  .confirmado p {
+    margin: 0.75rem auto 0;
+    max-width: 30rem;
+    color: var(--suave);
     font-size: 1.125rem;
   }
 
-  /* Emparedados */
+  /* Cartões dos emparedados */
   .emparedados {
+    list-style: none;
+    margin: 2.25rem auto 0;
+    padding: 0;
+    max-width: 42rem;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
+    gap: 1.25rem;
   }
 
-  .emparedados legend {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .totem {
-    position: relative;
+  .cartao {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    background: var(--cartao);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(28, 27, 46, 0.06), 0 10px 28px rgba(28, 27, 46, 0.08);
+    overflow: hidden;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .cartao:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 1px 2px rgba(28, 27, 46, 0.06), 0 16px 36px rgba(255, 46, 126, 0.2);
+  }
+
+  .escolher {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
     text-align: center;
-    padding: 2rem 1rem 1.5rem;
-    background: var(--palco);
-    border: 2px solid var(--borda);
-    border-radius: 1.5rem;
     cursor: pointer;
-    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
 
-  .totem input {
+  .escolher:focus-visible { outline-offset: -3px; border-radius: 1.25rem; }
+
+  .foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--degrade);
+    overflow: hidden;
+  }
+
+  .foto .iniciais {
     position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .totem:hover { border-color: var(--cor); }
-
-  .totem:has(input:focus-visible) {
-    outline: 3px solid var(--papel);
-    outline-offset: 3px;
-  }
-
-  .totem:has(input:checked) {
-    border-color: var(--cor);
-    background: color-mix(in srgb, var(--cor) 16%, var(--palco));
-    transform: translateY(-0.375rem);
-  }
-
-  .rosto {
+    inset: 0;
     display: grid;
     place-items: center;
-    width: clamp(5.5rem, 15vw, 9rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--cor);
-    color: var(--noite);
+    color: #fff;
     font-family: var(--display);
-    font-stretch: 75%;
     font-weight: 800;
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    font-size: clamp(2rem, 9vw, 4.5rem);
     line-height: 1;
-    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--cor) 22%, transparent);
+  }
+
+  .foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .nome {
-    margin-top: 1.5rem;
+    display: block;
+    padding: 1rem 0.75rem 0;
     font-family: var(--display);
-    font-stretch: 85%;
     font-weight: 700;
-    font-size: clamp(1.375rem, 3.2vw, 2rem);
-    line-height: 1.05;
+    font-size: clamp(1.0625rem, 2.8vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .votar {
+    display: block;
+    margin: 0.875rem 1rem 0;
+    padding: 0.6875rem 0.5rem;
+    border-radius: 99px;
+    background: var(--degrade);
+    color: #fff;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
   }
 
   .arroba {
-    position: relative;
-    z-index: 1;
-    margin-top: 0.375rem;
-    color: var(--nevoa);
+    display: block;
+    padding: 0.75rem 0.5rem 1rem;
+    text-align: center;
+    color: var(--suave);
     font-size: 0.9375rem;
-    text-decoration-color: color-mix(in srgb, var(--nevoa) 45%, transparent);
     text-underline-offset: 0.2em;
     overflow-wrap: anywhere;
   }
 
-  .arroba:hover { color: var(--papel); }
+  .arroba:hover { color: var(--magenta); }
 
-  .marca {
+  /* Janela de confirmação */
+  dialog {
+    width: min(26rem, calc(100vw - 2rem));
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--cartao);
+    color: var(--tinta);
+    box-shadow: 0 24px 64px rgba(28, 27, 46, 0.35);
+  }
+
+  dialog::backdrop { background: rgba(28, 27, 46, 0.62); }
+
+  .janela {
+    padding: 1.75rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+
+  .janela .foto {
+    width: 6.5rem;
+    margin: 0 auto;
+    border-radius: 50%;
+  }
+
+  .janela .foto .iniciais { font-size: 2.25rem; }
+
+  .janela h2 {
+    margin: 1rem 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.625rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .janela .instrucao {
+    margin: 0.625rem 0 0;
+    color: var(--suave);
+  }
+
+  .janela .instrucao strong { color: var(--tinta); }
+
+  .figuras {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.625rem;
     margin-top: 1.25rem;
-    padding: 0.375rem 0.875rem;
-    border-radius: 99px;
-    border: 2px solid var(--borda);
+  }
+
+  .figura {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 2px solid var(--linha);
+    border-radius: 1rem;
+    background: var(--fundo);
+    cursor: pointer;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+
+  .figura svg { width: 55%; height: 55%; fill: var(--tinta); }
+
+  .figura:hover:not(:disabled) { border-color: var(--magenta); }
+  .figura:active:not(:disabled) { transform: scale(0.94); }
+  .figura:disabled { opacity: 0.45; cursor: progress; }
+
+  .recado {
+    min-height: 1.5em;
+    margin: 0.875rem 0 0;
+    color: #c2185b;
     font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--nevoa);
   }
 
-  .totem:has(input:checked) .marca {
-    background: var(--cor);
-    border-color: var(--cor);
-    color: var(--noite);
+  .cancelar {
+    appearance: none;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background: none;
+    color: var(--suave);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
-  .marca .sim { display: none; }
-  .totem:has(input:checked) .marca .sim { display: inline; }
-  .totem:has(input:checked) .marca .nao { display: none; }
+  /* Voto confirmado */
+  .confirmado { text-align: center; }
 
-  /* Ação */
-  .acao {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 2rem;
+  .confirmado .foto {
+    width: 8.5rem;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.375rem #fff, 0 0 0 0.625rem var(--magenta);
   }
+
+  .confirmado .foto .iniciais { font-size: 3rem; }
 
   .botao {
     appearance: none;
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.9375rem 2.25rem;
     border: 0;
     border-radius: 99px;
-    padding: 1.0625rem 2.25rem;
-    background: var(--ao-vivo);
+    background: var(--degrade);
     color: #fff;
     font-family: var(--display);
-    font-stretch: 85%;
     font-weight: 700;
-    font-size: 1.3125rem;
-    line-height: 1.1;
+    font-size: 1.1875rem;
+    line-height: 1.2;
     cursor: pointer;
-    transition: transform 0.12s ease, filter 0.12s ease;
+    transition: filter 0.12s ease, transform 0.12s ease;
   }
 
-  .botao:hover:not(:disabled) { filter: brightness(1.1); }
-  .botao:active:not(:disabled) { transform: scale(0.97); }
+  .botao:hover { filter: brightness(1.07); }
+  .botao:active { transform: scale(0.97); }
 
-  .botao:disabled {
-    background: var(--palco);
-    color: var(--nevoa);
-    cursor: not-allowed;
-  }
-
-  .botao.claro {
-    background: var(--papel);
-    color: var(--noite);
-  }
-
-  .aviso {
-    min-height: 1.5em;
-    margin: 0;
-    color: var(--amarelo);
-    font-weight: 600;
-    text-align: center;
-  }
-
-  /* Confirmação e parcial */
-  .confirmado {
-    text-align: center;
-    padding: 1rem 0 0.5rem;
-  }
-
-  .confirmado h2 {
-    margin: 0;
-    font-family: var(--display);
-    font-stretch: 75%;
-    font-weight: 800;
-    font-size: clamp(2.5rem, 9vw, 5rem);
-    line-height: 0.92;
-    letter-spacing: -0.015em;
-  }
-
-  .confirmado p {
-    margin: 0.875rem 0 0;
-    color: var(--nevoa);
-    font-size: 1.125rem;
-  }
-
+  /* Parcial */
   .parcial {
-    margin-top: 2.25rem;
-    padding: 1.75rem 1.5rem 1.5rem;
-    background: var(--palco);
-    border: 2px solid var(--borda);
-    border-radius: 1.5rem;
+    max-width: 40rem;
+    margin: 2.25rem auto 0;
+    padding: 1.5rem 1.5rem 0.75rem;
+    background: var(--cartao);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(28, 27, 46, 0.06), 0 10px 28px rgba(28, 27, 46, 0.08);
   }
 
   .parcial-topo {
@@ -309,138 +373,115 @@
   .parcial h3 {
     margin: 0;
     font-family: var(--display);
-    font-stretch: 85%;
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
   }
 
   .total {
-    color: var(--nevoa);
+    color: var(--suave);
     font-variant-numeric: tabular-nums;
-  }
-
-  .placar {
-    display: flex;
-    height: 3.25rem;
-    margin-top: 1.25rem;
-    border-radius: 0.875rem;
-    overflow: hidden;
-    background: var(--noite);
-    gap: 3px;
-  }
-
-  .placar span {
-    flex: 0 0 auto;
-    width: 33.333%;
-    min-width: 0;
-    background: var(--cor);
-    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .linhas {
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 0.75rem 0 0;
     padding: 0;
   }
 
   .linhas li {
     display: grid;
-    grid-template-columns: 1rem 1fr auto auto;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-    border-top: 1px solid var(--borda);
+    grid-template-columns: 3.25rem 1fr auto;
+    align-items: center;
+    column-gap: 0.875rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--linha);
   }
 
   .linhas li:first-child { border-top: 0; }
 
-  .pingo {
-    align-self: center;
-    width: 1rem;
-    height: 1rem;
+  .linhas .foto {
+    width: 3.25rem;
     border-radius: 50%;
-    background: var(--cor);
   }
 
-  .linhas .quem {
-    font-weight: 600;
-    font-size: 1.125rem;
-  }
+  .linhas .foto .iniciais { font-size: 1.125rem; }
 
-  .linhas .lider {
-    margin-left: 0.5rem;
-    padding: 0.125rem 0.5rem;
-    border-radius: 99px;
-    background: var(--ao-vivo);
-    color: #fff;
-    font-size: 0.8125rem;
+  .quem {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
     font-weight: 700;
-    vertical-align: 0.1em;
+    line-height: 1.25;
   }
 
-  .linhas .votos {
-    color: var(--nevoa);
+  .quem .votos {
+    color: var(--suave);
+    font-weight: 400;
     font-size: 0.9375rem;
     font-variant-numeric: tabular-nums;
   }
 
-  .linhas .pct {
-    min-width: 4.5ch;
+  .lider {
+    padding: 0.0625rem 0.5rem;
+    border-radius: 99px;
+    background: var(--tinta);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .trilho {
+    height: 0.75rem;
+    margin-top: 0.4375rem;
+    border-radius: 99px;
+    background: var(--fundo);
+    overflow: hidden;
+  }
+
+  .trilho span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--degrade);
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pct {
+    min-width: 5ch;
     text-align: right;
     font-family: var(--display);
-    font-stretch: 85%;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 1.625rem;
     font-variant-numeric: tabular-nums;
   }
 
   .rodape {
-    margin-top: 3rem;
+    padding: 1.5rem 1.25rem 2rem;
     text-align: center;
-    color: var(--nevoa);
+    color: var(--suave);
     font-size: 0.9375rem;
   }
 
   .rodape p { margin: 0 auto; max-width: 36rem; }
 
-  [hidden] { display: none !important; }
+  @media (max-width: 36rem) {
+    main { padding: 1.75rem 0.875rem 1.5rem; }
 
-  @media (max-width: 40rem) {
-    .abertura { padding: 2.25rem 0 1.75rem; }
+    .emparedados { gap: 0.625rem; margin-top: 1.5rem; }
+    .cartao { border-radius: 1rem; }
+    .cartao:hover { transform: none; }
 
-    .emparedados { grid-template-columns: 1fr; gap: 0.75rem; }
+    .nome { padding: 0.75rem 0.375rem 0; }
+    .votar { margin: 0.625rem 0.5rem 0; padding: 0.5625rem 0.25rem; font-size: 0.9375rem; }
+    .arroba { padding: 0.5rem 0.375rem 0.75rem; font-size: 0.8125rem; }
 
-    .totem {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      grid-template-areas: "rosto nome marca" "rosto arroba marca";
-      column-gap: 1rem;
-      align-items: center;
-      text-align: left;
-      padding: 1rem;
-      border-radius: 1.25rem;
-    }
-
-    .totem:has(input:checked) { transform: none; }
-
-    .rosto {
-      grid-area: rosto;
-      width: 4.25rem;
-      font-size: 1.75rem;
-      box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--cor) 22%, transparent);
-    }
-
-    .nome { grid-area: nome; margin: 0; align-self: end; font-size: 1.375rem; }
-    .arroba { grid-area: arroba; margin: 0; align-self: start; justify-self: start; }
-    .marca { grid-area: marca; margin: 0; }
-
+    .parcial { padding: 1.25rem 1rem 0.5rem; }
+    .linhas li { grid-template-columns: 2.75rem 1fr auto; column-gap: 0.75rem; }
+    .linhas .foto { width: 2.75rem; }
+    .pct { font-size: 1.375rem; }
     .botao { width: 100%; }
-
-    .parcial { padding: 1.25rem 1rem 1rem; }
-    .placar { height: 2.75rem; }
-    .linhas li { grid-template-columns: 1rem 1fr auto; }
-    .linhas .votos { grid-column: 2; grid-row: 2; margin-top: -0.5rem; }
-    .linhas .pct { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -452,68 +493,74 @@
 </style>
 </head>
 <body>
-<div class="pagina">
 
-  <header class="faixa">
-    <span class="ao-vivo">Votação aberta</span>
-    <span>Paredão triplo</span>
-  </header>
+<header class="topo">
+  <div class="topo-dentro">
+    <span class="selo">Paredão</span>
+    <span class="aberta">Votação aberta</span>
+  </div>
+</header>
 
-  <main>
-    <!-- Tela 1: votar -->
-    <section id="tela-voto">
-      <div class="abertura">
-        <h1>Quem deve sair?</h1>
-        <p>Escolha um dos três emparedados e confirme. Pode votar quantas vezes quiser.</p>
+<main>
+  <!-- Tela 1: escolher -->
+  <section id="tela-voto">
+    <div class="pergunta">
+      <h1>Quem você quer eliminar?</h1>
+      <p>Toque em um dos emparedados para votar. Vote quantas vezes quiser.</p>
+    </div>
+    <ul class="emparedados" id="emparedados"></ul>
+  </section>
+
+  <!-- Tela 2: voto confirmado + parcial -->
+  <section id="tela-parcial" hidden>
+    <div class="confirmado">
+      <span class="foto" id="foto-confirmado"></span>
+      <h2 id="titulo-confirmado" tabindex="-1">Voto confirmado</h2>
+      <p id="texto-confirmado"></p>
+      <button class="botao" id="de-novo" type="button">Votar novamente</button>
+    </div>
+
+    <div class="parcial">
+      <div class="parcial-topo">
+        <h3>Parcial ao vivo</h3>
+        <span class="total" id="total"></span>
       </div>
+      <ol class="linhas" id="linhas"></ol>
+    </div>
+  </section>
+</main>
 
-      <form id="form-voto">
-        <fieldset class="emparedados" id="emparedados">
-          <legend>Emparedados</legend>
-        </fieldset>
+<!-- Confirmação do voto -->
+<dialog id="janela" aria-labelledby="janela-titulo">
+  <div class="janela">
+    <span class="foto" id="janela-foto"></span>
+    <h2 id="janela-titulo"></h2>
+    <p class="instrucao" id="instrucao"></p>
+    <div class="figuras" id="figuras"></div>
+    <p class="recado" id="recado" role="status" aria-live="polite"></p>
+    <button class="cancelar" id="cancelar" type="button">Escolher outra pessoa</button>
+  </div>
+</dialog>
 
-        <div class="acao">
-          <button class="botao" id="confirmar" type="submit" disabled>Escolha alguém para votar</button>
-          <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
-        </div>
-      </form>
-    </section>
-
-    <!-- Tela 2: voto confirmado + parcial -->
-    <section id="tela-parcial" hidden>
-      <div class="confirmado">
-        <h2 id="titulo-confirmado" tabindex="-1">Voto confirmado</h2>
-        <p id="texto-confirmado"></p>
-      </div>
-
-      <div class="parcial" aria-live="polite">
-        <div class="parcial-topo">
-          <h3>Parcial ao vivo</h3>
-          <span class="total" id="total"></span>
-        </div>
-        <div class="placar" id="placar" aria-hidden="true"></div>
-        <ol class="linhas" id="linhas"></ol>
-      </div>
-
-      <div class="acao">
-        <button class="botao claro" id="de-novo" type="button">Votar de novo</button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <p>Brincadeira entre amigos. Não é uma votação oficial e não tem vínculo com nenhum programa de TV ou emissora.</p>
-  </footer>
-</div>
+<footer class="rodape">
+  <p>Brincadeira entre amigos. Não é uma votação oficial e não tem vínculo com nenhum programa de TV ou emissora.</p>
+</footer>
 
 <script>
 (function () {
   "use strict";
 
   var EMPAREDADOS = [
-    { id: "voto-1", nome: "Mary Neta", curto: "Mary", iniciais: "MN", arroba: "mary_netaa", cor: "var(--amarelo)" },
-    { id: "voto-2", nome: "Paulo Davi", curto: "Paulo Davi", iniciais: "PD", arroba: "paulodavi.lopes", cor: "var(--rosa)" },
-    { id: "voto-3", nome: "Diogo Battista", curto: "Diogo", iniciais: "DB", arroba: "diogo_battista", cor: "var(--agua)" }
+    { id: "voto-1", nome: "Mary Neta", iniciais: "MN", arroba: "mary_netaa", foto: "fotos/mary.jpg" },
+    { id: "voto-2", nome: "Paulo Davi", iniciais: "PD", arroba: "paulodavi.lopes", foto: "fotos/paulo.jpg" },
+    { id: "voto-3", nome: "Diogo Batista", iniciais: "DB", arroba: "diogo_battista", foto: "fotos/diogo.jpg" }
+  ];
+
+  var FIGURAS = [
+    { nome: "estrela", artigo: "na", svg: "M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" },
+    { nome: "coração", artigo: "no", svg: "M12 21s-7.5-4.7-9.6-9.3C.9 8.300 2.800 4.500 6.500 4.500c2.100 0 3.700 1.100 5.500 3.100 1.800-2 3.400-3.100 5.500-3.100 3.700 0 5.600 3.800 4.100 7.200C19.500 16.300 12 21 12 21z" },
+    { nome: "casa", artigo: "na", svg: "M12 3l9 8h-2.500v9h-4.500v-6h-4v6H5.500v-9H3z" },
+    { nome: "raio", artigo: "no", svg: "M13.500 2L4.500 13.500h5.500l-1.500 8.500 9-11.500h-5.500z" }
   ];
 
   var API = "https://abacus.jasoncameron.dev";
@@ -523,112 +570,172 @@
   var $ = function (id) { return document.getElementById(id); };
   var telaVoto = $("tela-voto");
   var telaParcial = $("tela-parcial");
-  var form = $("form-voto");
-  var lista = $("emparedados");
-  var confirmar = $("confirmar");
-  var aviso = $("aviso");
-  var placar = $("placar");
+  var janela = $("janela");
+  var figuras = $("figuras");
+  var recado = $("recado");
   var linhas = $("linhas");
   var total = $("total");
 
   var votos = {};
   var relogio = null;
   var enviando = false;
+  var atual = null;   // emparedado escolhido
+  var alvo = null;    // figura que confirma o voto
 
   function el(tag, attrs, filhos) {
     var n = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
       if (k === "text") n.textContent = attrs[k];
-      else if (k === "cor") n.style.setProperty("--cor", attrs[k]);
       else n.setAttribute(k, attrs[k]);
     });
     (filhos || []).forEach(function (f) { n.appendChild(f); });
     return n;
   }
 
-  function porId(id) {
-    return EMPAREDADOS.filter(function (e) { return e.id === id; })[0];
+  // Foto com as iniciais por baixo: se a imagem não carregar, as iniciais aparecem.
+  function preencherFoto(caixa, e) {
+    caixa.textContent = "";
+    caixa.appendChild(el("span", { class: "iniciais", "aria-hidden": "true", text: e.iniciais }));
+    var img = el("img", { src: e.foto, alt: "" });
+    img.addEventListener("error", function () { img.remove(); });
+    caixa.appendChild(img);
+  }
+
+  function foto(e) {
+    var caixa = el("span", { class: "foto" });
+    preencherFoto(caixa, e);
+    return caixa;
   }
 
   // ---------- Tela de voto ----------
   EMPAREDADOS.forEach(function (e) {
-    var marca = el("span", { class: "marca" }, [
-      el("span", { class: "nao", text: "Votar" }),
-      el("span", { class: "sim", text: "Escolhido" })
-    ]);
-    lista.appendChild(el("label", { class: "totem", cor: e.cor }, [
-      el("input", { type: "radio", name: "voto", value: e.id }),
-      el("span", { class: "rosto", "aria-hidden": "true", text: e.iniciais }),
+    var botao = el("button", { class: "escolher", type: "button", "aria-label": "Votar em " + e.nome }, [
+      foto(e),
       el("span", { class: "nome", text: e.nome }),
+      el("span", { class: "votar", "aria-hidden": "true", text: "Votar" })
+    ]);
+    botao.addEventListener("click", function () { abrirJanela(e); });
+    $("emparedados").appendChild(el("li", { class: "cartao" }, [
+      botao,
       el("a", {
         class: "arroba",
         href: "https://www.instagram.com/" + e.arroba + "/",
         target: "_blank",
         rel: "noopener",
         text: "@" + e.arroba
-      }),
-      marca
+      })
     ]));
   });
 
-  function escolhido() {
-    var m = form.querySelector("input[name=voto]:checked");
-    return m ? porId(m.value) : null;
-  }
-
-  function atualizarBotao() {
-    var e = escolhido();
-    if (enviando) {
-      confirmar.disabled = true;
-      confirmar.textContent = "Registrando voto";
-    } else if (e) {
-      confirmar.disabled = false;
-      confirmar.textContent = "Confirmar voto em " + e.curto;
-    } else {
-      confirmar.disabled = true;
-      confirmar.textContent = "Escolha alguém para votar";
+  // ---------- Janela de confirmação ----------
+  function embaralhar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
     }
+    return a;
   }
 
-  form.addEventListener("change", function () {
-    aviso.textContent = "";
-    atualizarBotao();
-  });
+  function sortearFiguras() {
+    alvo = FIGURAS[Math.floor(Math.random() * FIGURAS.length)];
+    var p = $("instrucao");
+    p.textContent = "Para confirmar, toque " + alvo.artigo + " ";
+    p.appendChild(el("strong", { text: alvo.nome }));
+    p.appendChild(document.createTextNode("."));
 
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var e = escolhido();
-    if (!e || enviando) return;
+    figuras.textContent = "";
+    embaralhar(FIGURAS).forEach(function (f) {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", f.svg);
+      svg.appendChild(path);
+      var b = el("button", { class: "figura", type: "button", "aria-label": f.nome }, [svg]);
+      b.addEventListener("click", function () { tocarFigura(f); });
+      figuras.appendChild(b);
+    });
+  }
+
+  function travarFiguras(sim) {
+    Array.prototype.forEach.call(figuras.children, function (b) { b.disabled = sim; });
+    $("cancelar").disabled = sim;
+  }
+
+  function abrirJanela(e) {
+    atual = e;
+    preencherFoto($("janela-foto"), e);
+    $("janela-titulo").textContent = "Eliminar " + e.nome + "?";
+    recado.textContent = "";
+    sortearFiguras();
+    if (typeof janela.showModal === "function") janela.showModal();
+    else janela.setAttribute("open", "");
+  }
+
+  function fecharJanela() {
+    if (typeof janela.close === "function") janela.close();
+    else janela.removeAttribute("open");
+  }
+
+  function tocarFigura(f) {
+    if (enviando || !atual) return;
+    if (f !== alvo) {
+      sortearFiguras();
+      recado.textContent = "Não era essa. Tente de novo.";
+      return;
+    }
+    var e = atual;
     enviando = true;
-    aviso.textContent = "";
-    atualizarBotao();
+    travarFiguras(true);
+    recado.textContent = "Registrando voto";
 
-    fetch(API + "/hit/" + URNA + "/" + e.id, { cache: "no-store" })
+    // sem resposta em 12 s, desiste e deixa a pessoa tentar de novo
+    var corte = typeof AbortController === "function" ? new AbortController() : null;
+    var prazo = setTimeout(function () { if (corte) corte.abort(); }, 12000);
+
+    fetch(API + "/hit/" + URNA + "/" + e.id, { cache: "no-store", signal: corte ? corte.signal : undefined })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
       .then(function (d) {
         votos[e.id] = d.value;
-        try { localStorage.setItem("paredao-ultimo-voto", e.id); } catch (x) {}
+        fecharJanela();
         mostrarParcial(e);
       })
       .catch(function () {
-        aviso.textContent = "O voto não foi registrado. Confira a internet e confirme de novo.";
+        sortearFiguras();
+        recado.textContent = "O voto não foi registrado. Confira a internet e tente de novo.";
       })
       .then(function () {
+        clearTimeout(prazo);
         enviando = false;
-        atualizarBotao();
+        travarFiguras(false);
       });
+  }
+
+  $("cancelar").addEventListener("click", fecharJanela);
+
+  janela.addEventListener("click", function (ev) {
+    if (ev.target === janela && !enviando) fecharJanela();
+  });
+
+  janela.addEventListener("cancel", function (ev) {
+    if (enviando) ev.preventDefault();
   });
 
   // ---------- Parcial ----------
   EMPAREDADOS.forEach(function (e) {
-    placar.appendChild(el("span", { cor: e.cor, "data-id": e.id }));
-    linhas.appendChild(el("li", { cor: e.cor, "data-id": e.id }, [
-      el("span", { class: "pingo", "aria-hidden": "true" }),
-      el("span", { class: "quem" }, [document.createTextNode(e.nome)]),
-      el("span", { class: "votos" }),
+    linhas.appendChild(el("li", { "data-id": e.id }, [
+      foto(e),
+      el("div", {}, [
+        el("div", { class: "quem" }, [
+          el("span", { text: e.nome }),
+          el("span", { class: "votos" })
+        ]),
+        el("div", { class: "trilho", "aria-hidden": "true" }, [el("span")])
+      ]),
       el("span", { class: "pct" })
     ]));
   });
@@ -647,11 +754,8 @@
     EMPAREDADOS.forEach(function (e) {
       var n = votos[e.id] || 0;
       var pct = soma ? (n / soma) * 100 : 0;
-      var seg = placar.querySelector('[data-id="' + e.id + '"]');
-      seg.style.width = (soma ? pct : 100 / EMPAREDADOS.length) + "%";
-      seg.style.opacity = soma ? "1" : "0.35";
-
       var li = linhas.querySelector('[data-id="' + e.id + '"]');
+      li.querySelector(".trilho span").style.width = pct + "%";
       li.querySelector(".votos").textContent = plural(n);
       li.querySelector(".pct").textContent =
         pct.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
@@ -659,7 +763,7 @@
       var quem = li.querySelector(".quem");
       var selo = quem.querySelector(".lider");
       var lidera = soma > 0 && lideres.length === 1 && lideres[0].id === e.id;
-      if (lidera && !selo) quem.appendChild(el("span", { class: "lider", text: "Saindo" }));
+      if (lidera && !selo) quem.appendChild(el("span", { class: "lider", text: "Mais votado" }));
       if (!lidera && selo) selo.remove();
     });
   }
@@ -681,7 +785,8 @@
   }
 
   function mostrarParcial(e) {
-    $("texto-confirmado").textContent = "Você votou para " + e.nome + " sair.";
+    preencherFoto($("foto-confirmado"), e);
+    $("texto-confirmado").textContent = "Seu voto para eliminar " + e.nome + " foi contado.";
     telaVoto.hidden = true;
     telaParcial.hidden = false;
     desenhar();
@@ -698,18 +803,13 @@
     clearInterval(relogio);
     telaParcial.hidden = true;
     telaVoto.hidden = false;
-    var m = form.querySelector("input[name=voto]:checked");
-    if (m) m.checked = false;
-    aviso.textContent = "";
-    atualizarBotao();
+    atual = null;
     window.scrollTo({ top: 0 });
   });
 
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && !telaParcial.hidden) buscar();
   });
-
-  atualizarBotao();
 })();
 </script>
 </body>
